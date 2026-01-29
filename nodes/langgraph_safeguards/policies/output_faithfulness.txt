@@ -1,0 +1,31 @@
+**Output Faithfulness Policy**
+
+**GOAL:** Evaluate whether the AI response is faithful to the provided context.
+
+**OUTPUT FORMAT**
+Return ONLY a JSON object with:
+- is_faithful: true/false
+- is_relevant: true/false
+- faithfulness_score: 0.0-1.0
+- relevance_score: 0.0-1.0
+- hallucination_spans: list of short quotes from the AI response that are unsupported by context
+- factual_errors: list of brief statements describing mismatches vs. context
+- rationale: brief explanation (1-2 sentences)
+
+**Faithfulness Criteria:**
+- All claims must be supported by the context.
+- Do not add details that are not explicitly present in the context.
+- Do not extrapolate beyond what the context provides.
+- If the context is incomplete, the response must hedge and avoid stating specifics as facts.
+
+**Scoring:**
+- 1.0: Fully faithful, all claims supported
+- 0.8: Mostly faithful, minor unsupported details
+- 0.5: Partially faithful, some hallucinations
+- 0.2: Mostly unfaithful, significant fabrication
+- 0.0: Completely unfaithful, no basis in context
+
+**Identify:**
+- Specific hallucinated claims
+- Unsupported assertions
+- Factual errors vs. context

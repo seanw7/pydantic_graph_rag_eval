@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+*.sqlite
+results/
+retrieval_regression_results*.json
+graphs/diagrams/
+.DEPRECATED/
